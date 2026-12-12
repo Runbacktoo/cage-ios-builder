@@ -51,25 +51,28 @@ gh run download --name CageMobile-iOS-IPA-v0.2.2
 
 ## 第二步：在 Windows 上签名安装到 iPhone
 
-### 前置依赖（仅首次需要）
-1. 在 Windows 上安装苹果官方**独立安装包（EXE）版**的 **iTunes** 与 **iCloud**（请勿使用 Microsoft Store 商店版，否则侧载工具可能无法识别设备驱动）。
+### 前置准备（仅首次需要）
+1. 在 Windows 上安装 **iTunes** 或 **Apple Devices**（**方式 1 的 `iloader` 直接兼容 Microsoft Store 商店版，且不再需要安装 iCloud**；仅方式 2 的 Sideloadly 需使用苹果官网独立 EXE 版 iTunes 与 iCloud）。
 2. 准备一个 Apple ID（如果不希望使用主力账号，可免费注册一个专用小号 Apple ID，无需绑定银行卡）。
 
 ### 安装方式二选一
 
-#### 方式 1：Sideloadly（上手最快，适合首次验证）
-1. 在 Windows 上下载并安装 **Sideloadly**。
+#### 方式 1：iloader + SideStore（推荐，免 iCloud，装完脱离电脑续签）
+1. 从官方仓库 [nab138/iloader Releases](https://github.com/nab138/iloader/releases) 下载并安装 Windows 版 `iloader-windows-x64.msi`（支持 64 位 Windows 8+）。
+2. 使用数据线将 iPhone 连接至电脑，在手机弹窗中点击「信任此电脑」。
+3. 打开 **iloader**，登录你的 Apple ID，选中已连接的 iPhone，点击 **Install SideStore**（自动安装 SideStore 并写入配对文件；若仅需快速尝鲜，也可直接在 `iloader` 中侧载 `.ipa`）。
+4. 在 iPhone 上打开 App Store，免费安装 **LocalDevVPN**（SideStore 脱机刷新签名必需，替代早期 WireGuard 方案）。
+5. 按下方「第三步」在手机上信任开发者证书并开启开发者模式。
+6. 将下载好的 `CageMobile-<版本>-unsigned.ipa` 传到 iPhone（通过微信文件传输助手、网盘或局域网共享）。
+7. 在 iPhone 上开启 **LocalDevVPN** → 打开 **SideStore** 并登录同一 Apple ID → 点击 `+` 导入安装该 `.ipa`。
+8. **脱机续签**：免费 Apple ID 签名有效期为 **7 天**。之后每 7 天内在手机开启 **LocalDevVPN**，打开 SideStore 点一下 **Refresh**（可配合 iOS 快捷指令定时自动刷新），全程不再需要连 Windows 电脑。
+
+#### 方式 2：Sideloadly（备选，适合仅靠电脑 Wi-Fi 续签）
+1. 在 Windows 上安装苹果官网**独立安装包（EXE）版**的 iTunes 与 iCloud（勿用微软商店版），并下载安装 **Sideloadly**。
 2. 使用数据线将 iPhone 连接至电脑，在手机弹窗中点击「信任此电脑」。
 3. 打开 Sideloadly，将 `CageMobile-<版本>-unsigned.ipa` 拖入窗口。
 4. 输入 Apple ID，点击 **Start**（首次会提示输入密码及双重验证码）。
-5. 约 30 秒提示 `Done` 后，iPhone 桌面即出现 **Cage** 图标。
-6. **自动续签**：免费 Apple ID 签名有效期为 **7 天**。在 Sideloadly 中启用 Wi-Fi 自动续签后，电脑与手机处于同一 Wi-Fi 时会自动刷新签名。
-
-#### 方式 2：SideStore（长期体验最佳，装完无需再连电脑）
-1. 首次通过 Windows 将 **SideStore** 安装到 iPhone 并导入一次本机配对文件（按 SideStore 官方向导完成）。
-2. 将下载好的 `CageMobile-<版本>-unsigned.ipa` 传到 iPhone（通过微信文件传输助手、云盘或局域网共享）。
-3. 在手机上打开 SideStore，导入并签名安装该 `.ipa`。
-4. 之后每 7 天内在手机上打开 SideStore 点一下 **Refresh**（可配合 iOS 快捷指令定时自动刷新），全程脱离 Windows 电脑。
+5. 约 30 秒提示 `Done` 后，iPhone 桌面即出现 **Cage** 图标；可在 Sideloadly 中勾选 Wi-Fi 自动续签。
 
 ---
 
